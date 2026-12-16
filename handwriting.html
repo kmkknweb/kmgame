@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>โคมจิ๋ว — อ่านลายมือมงคล AI</title>
+<title>โคมจิ๋ว — อ่านลายนิ้วมือมงคล AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet"/>
 <style>
@@ -317,12 +317,12 @@ input[type=file]{display:none;}
     </div>
   </div>
 
-<div class="card"><div class="section-label">2. กดนิ้วโป้งค้าง</div><p class="photo-tip">กดนิ้วโป้งบนภาพลายนิ้วมือค้างไว้จนกว่าจะนับครบ 5 วินาที</p><button type="button" id="touchScan" aria-label="เริ่มจำลองสแกนฝ่ามือ"><svg viewBox="0 0 280 290" aria-hidden="true"><rect x="25" y="10" width="230" height="265" rx="95" fill="#d7a54c" fill-opacity=".08" stroke="#e9c674" stroke-width="1.5"/><g id="handShape" fill="none" stroke="#e9c674" stroke-width="2.5" stroke-linecap="round"><path d="M45 235 C5 30,275 -5,235 235"/><path d="M54 232 C17 39,263 7,226 232"/><path d="M63 229 C29 48,251 19,217 229"/><path d="M72 226 C41 57,239 31,208 226"/><path d="M81 223 C53 66,227 43,199 223"/><path d="M90 220 C65 75,215 55,190 220"/><path d="M99 217 C77 84,203 67,181 217"/><path d="M108 214 C89 93,191 79,172 214"/><path d="M117 211 C101 102,179 91,163 211"/><path d="M126 208 C113 111,167 103,154 208"/><g class="magic-lines" stroke="#fff0a5" stroke-width="3"><path d="M45 235 C5 30,275 -5,235 235"/><path d="M54 232 C17 39,263 7,226 232"/><path d="M63 229 C29 48,251 19,217 229"/><path d="M72 226 C41 57,239 31,208 226"/><path d="M81 223 C53 66,227 43,199 223"/><path d="M90 220 C65 75,215 55,190 220"/><path d="M99 217 C77 84,203 67,181 217"/><path d="M108 214 C89 93,191 79,172 214"/><path d="M117 211 C101 102,179 91,163 211"/><path d="M126 208 C113 111,167 103,154 208"/></g></g><g class="scan-light"><path d="M24 0H256" stroke="#fff0ae" stroke-width="3"/><path d="M24 0H256" stroke="#eec45d" stroke-width="20" opacity=".15"/></g></svg><span id="countdown">กดนิ้วโป้งค้าง</span></button><p id="scanStatus" role="status" aria-live="polite">จำลองการสแกนเพื่อความบันเทิง ไม่ใช่การอ่านลายนิ้วมือจริง</p><button class="btn-main" id="readBtn" type="button" hidden>วิธีเริ่มสแกน</button></div><div hidden><input id="palmInput" type="file" disabled><div id="previewWrap"><img id="previewImg" alt=""><canvas id="edgeCanvas"></canvas><canvas id="lineCanvas"></canvas><div id="scanBeam"></div><div id="scanHalo"></div></div><div id="scanBar"><span id="scanMsg"></span><span id="scanPct"></span><div id="scanFill"></div></div></div>
+<div class="card"><div class="section-label">2. กดนิ้วโป้งค้าง</div><p class="photo-tip">กดนิ้วโป้งบนภาพลายนิ้วมือค้างไว้จนกว่าจะนับครบ 5 วินาที</p><button type="button" id="touchScan" aria-label="เริ่มจำลองสแกนนิ้วโป้ง"><svg viewBox="0 0 280 290" aria-hidden="true"><rect x="25" y="10" width="230" height="265" rx="95" fill="#d7a54c" fill-opacity=".08" stroke="#e9c674" stroke-width="1.5"/><g id="handShape" fill="none" stroke="#e9c674" stroke-width="2.5" stroke-linecap="round"><path d="M45 235 C5 30,275 -5,235 235"/><path d="M54 232 C17 39,263 7,226 232"/><path d="M63 229 C29 48,251 19,217 229"/><path d="M72 226 C41 57,239 31,208 226"/><path d="M81 223 C53 66,227 43,199 223"/><path d="M90 220 C65 75,215 55,190 220"/><path d="M99 217 C77 84,203 67,181 217"/><path d="M108 214 C89 93,191 79,172 214"/><path d="M117 211 C101 102,179 91,163 211"/><path d="M126 208 C113 111,167 103,154 208"/><g class="magic-lines" stroke="#fff0a5" stroke-width="3"><path d="M45 235 C5 30,275 -5,235 235"/><path d="M54 232 C17 39,263 7,226 232"/><path d="M63 229 C29 48,251 19,217 229"/><path d="M72 226 C41 57,239 31,208 226"/><path d="M81 223 C53 66,227 43,199 223"/><path d="M90 220 C65 75,215 55,190 220"/><path d="M99 217 C77 84,203 67,181 217"/><path d="M108 214 C89 93,191 79,172 214"/><path d="M117 211 C101 102,179 91,163 211"/><path d="M126 208 C113 111,167 103,154 208"/></g></g><g class="scan-light"><path d="M24 0H256" stroke="#fff0ae" stroke-width="3"/><path d="M24 0H256" stroke="#eec45d" stroke-width="20" opacity=".15"/></g></svg><span id="countdown">กดนิ้วโป้งค้าง</span></button><p id="scanStatus" role="status" aria-live="polite">จำลองการสแกนเพื่อความบันเทิง ไม่ใช่การอ่านลายนิ้วมือจริง</p><button class="btn-main" id="readBtn" type="button" hidden>วิธีเริ่มสแกน</button></div><div hidden><input id="palmInput" type="file" disabled><div id="previewWrap"><img id="previewImg" alt=""><canvas id="edgeCanvas"></canvas><canvas id="lineCanvas"></canvas><div id="scanBeam"></div><div id="scanHalo"></div></div><div id="scanBar"><span id="scanMsg"></span><span id="scanPct"></span><div id="scanFill"></div></div></div>
   <div class="result-wrap" id="resultWrap">
     <div id="resultInner"></div>
   </div>
 
-<aside class="privacy-note"><strong>🔒 ปลอดภัยและเป็นส่วนตัว</strong><p>ไม่ใช้กล้อง ไม่ถ่ายภาพจริง ไม่จัดเก็บข้อมูลส่วนบุคคลหรือประวัติการเล่น ระบบส่งเฉพาะภาพฝ่ามือจำลองให้ AI เรียบเรียงคำทำนายเพื่อความบันเทิง</p></aside><div class="notice">เพื่อความบันเทิงและสิริมงคลเท่านั้น ไม่ใช่การอ่านลายนิ้วมือจริง</div>
+<aside class="privacy-note"><strong>🔒 ปลอดภัยและเป็นส่วนตัว</strong><p>ไม่ใช้กล้อง ไม่ถ่ายภาพจริง ไม่จัดเก็บข้อมูลส่วนบุคคลหรือประวัติการเล่น ระบบใช้ภาพประกอบจำลองเพื่อให้ AI เรียบเรียงคำทำนาย ไม่ได้อ่านลายนิ้วมือจริง</p></aside><div class="notice">เพื่อความบันเทิงและสิริมงคลเท่านั้น ไม่ใช่การอ่านลายนิ้วมือจริง</div>
   <div class="footer">🏮 ศาลเจ้าปึงเถ่ากงม่า · ขอนแก่น · โคมจิ๋ว AI 🏮</div>
 </main>
 
@@ -333,7 +333,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx7AE9NOVl5RnOo
 
 const SCAN_DUR  = 0; // สแกน 7 วินาที
 const SCAN_MSGS = [
-  "กำลังสแกนลายมือ...",
+  "กำลังสแกนลายนิ้วมือ...",
   "ตรวจจับแนวเส้นชีวิต...",
   "วิเคราะห์เส้นหัวใจ...",
   "ถอดรหัสเส้นชะตา...",
@@ -635,10 +635,10 @@ function resetHold(){clearTimeout(holdTimer);holdGeneration++;held.clear();if(pr
 async function beginSim(g){if(simBusy||!held.size||g!==holdGeneration)return;simBusy=true;resultWrap.style.display="none";touchScan.classList.add("active-scan");try{for(let n=5;n>0;n--){if(g!==holdGeneration||!held.size)return;countdown.textContent=n;scanStatus.textContent="กดนิ้วโป้งค้างไว้ · กำลังจำลองการสแกน";await new Promise(r=>setTimeout(r,1000));}if(g!==holdGeneration||!held.size)return;processing=true;readBtn.disabled=true;countdown.textContent="สแกนจำลองเสร็จแล้ว";touchScan.classList.remove("active-scan");scanStatus.textContent="ยกนิ้วออกได้แล้ว · AI กำลังเรียบเรียงคำทำนาย";imageDataUrl=simulatedPalm();await analyzePalm();}finally{if(processing){imageDataUrl="";processing=false;readBtn.disabled=false;resetHold();countdown.textContent="กดนิ้วโป้งเพื่อเล่นอีกครั้ง";}else if(g===holdGeneration)resetHold();}}
 function down(ev){if(processing)return;if(ev.pointerType==="mouse"&&ev.button!==0)return;ev.preventDefault();try{touchScan.setPointerCapture(ev.pointerId);}catch(e){}held.add(ev.pointerId);if(held.size===1){const g=++holdGeneration;countdown.textContent="ตรวจพบการสัมผัส…";holdTimer=setTimeout(()=>beginSim(g),1000);}}
 function up(ev){held.delete(ev.pointerId);if(!held.size&&!processing)resetHold();}
-touchScan.addEventListener("pointerdown",down);for(const name of ["pointerup","pointercancel","lostpointercapture"])touchScan.addEventListener(name,up);touchScan.addEventListener("contextmenu",e=>e.preventDefault());touchScan.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();down({pointerId:-1,pointerType:"keyboard",preventDefault(){}});}});touchScan.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();up({pointerId:-1});}});window.addEventListener("blur",()=>{if(!processing)resetHold();});document.addEventListener("visibilitychange",()=>{if(document.hidden&&!processing)resetHold();});readBtn.onclick=()=>{touchScan.focus();scanStatus.textContent="กดนิ้วโป้งค้างบนภาพฝ่ามือจนกว่าจะนับครบ";};document.getElementById("handShape").setAttribute("transform","translate(280 0) scale(-1 1)");
+touchScan.addEventListener("pointerdown",down);for(const name of ["pointerup","pointercancel","lostpointercapture"])touchScan.addEventListener(name,up);touchScan.addEventListener("contextmenu",e=>e.preventDefault());touchScan.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();down({pointerId:-1,pointerType:"keyboard",preventDefault(){}});}});touchScan.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();up({pointerId:-1});}});window.addEventListener("blur",()=>{if(!processing)resetHold();});document.addEventListener("visibilitychange",()=>{if(document.hidden&&!processing)resetHold();});readBtn.onclick=()=>{touchScan.focus();scanStatus.textContent="กดนิ้วโป้งค้างบนภาพนิ้วโป้งจนกว่าจะนับครบ";};document.getElementById("handShape").setAttribute("transform","translate(280 0) scale(-1 1)");
 // ── Analyze (scan 7 วิ → deity overlay → Claude) ──
 async function analyzePalm(){
-  if(!imageDataUrl){alert("กรุณาอัปโหลดรูปฝ่ามือก่อนครับ");return;}
+  if(!imageDataUrl){alert("กรุณากดนิ้วโป้งค้างเพื่อเริ่มสแกน");return;}
   if(!APPS_SCRIPT_URL.includes("script.google.com")){
     alert("กรุณาใส่ URL Apps Script ในตัวแปร APPS_SCRIPT_URL ก่อนครับ");return;
   }
@@ -657,7 +657,7 @@ async function analyzePalm(){
     });
     const data=await resp.json();
 
-    // ไม่ใช่ฝ่ามือ — แสดงหน้าปฏิเสธ
+    // ไม่ใช่นิ้วโป้ง — แสดงหน้าปฏิเสธ
     if(!data.ok && data.not_palm){
       const elapsed2=performance.now()-(scanT0||performance.now());
       const rem2=Math.max(0,SCAN_DUR-elapsed2+300);
@@ -668,7 +668,7 @@ async function analyzePalm(){
           <div style="font-size:52px;margin-bottom:14px;">🙏</div>
           <div style="font-family:'Cinzel',serif;font-size:16px;color:var(--red);margin-bottom:12px;font-weight:700;">โคมจิ๋วขอแจ้งให้ทราบ</div>
           <div style="font-size:14.5px;line-height:1.9;color:var(--brown);background:rgba(200,150,10,.07);border:1px solid rgba(160,110,10,.18);border-radius:14px;padding:16px;">
-            ${escHtml(data.message||data.reject_msg||"โคมจิ๋วมองไม่เห็นฝ่ามือในรูปนี้ค่ะ กรุณาถ่ายรูปฝ่ามือใหม่อีกครั้งนะคะ")}
+            ระบบยังประมวลผลภาพจำลองไม่ได้ กรุณาลองอีกครั้ง
           </div>
           <div style="margin-top:16px;font-size:12.5px;color:var(--brown2);opacity:.6;line-height:1.7;">
             💡 ระบบยังไม่สามารถอ่านภาพจำลองนี้ได้ กรุณาลองสแกนอีกครั้ง
@@ -688,7 +688,7 @@ async function analyzePalm(){
 
     stopScan();
     hideDeity();
-    // วาดเส้นลายมืออีกครั้งหลังจบ
+    // วาดเส้นลายนิ้วมืออีกครั้งหลังจบ
     
 
     resultInner.innerHTML=renderResult(data.result);
@@ -702,7 +702,7 @@ async function analyzePalm(){
       <div style="padding:26px;text-align:center;">
         <div style="font-size:34px;margin-bottom:12px;">⚠️</div>
         <div style="font-size:14px;line-height:1.8;color:var(--red);">
-          ขณะนี้ยังอ่านลายมือไม่สำเร็จ กรุณาลองใหม่อีกครั้ง
+          ขณะนี้ยังอ่านลายนิ้วมือไม่สำเร็จ กรุณาลองใหม่อีกครั้ง
         </div>
       </div>`;
     resultWrap.style.display="block";
@@ -714,9 +714,15 @@ async function analyzePalm(){
 
 // ── Render result ─────────────────────────────
 function renderResult(r){
+  const anatomical=/ฝ่ามือ|ลายมือ|เส้นชีวิต|เส้นสมอง|เส้นหัวใจ|เส้นวาสนา|เส้นสุขภาพ|เส้นอาทิตย์|เส้นโชคชะตา|เนิน(?:ศุกร์|พฤหัส|เสาร์|อาทิตย์|พุธ|จันทร์|อังคาร)|โคนนิ้ว|ข้อมือ|เส้นมือ|เส้นหลัก|เส้นรอง|palm/i;
+  function safeText(v){return typeof v==="string"&&!anatomical.test(v)?v:"";}
+  function safeList(v){return Array.isArray(v)?v.map(safeText).filter(Boolean):[];}
+  r={...r,title:"คำทำนายลายนิ้วมือมงคล",overview:safeText(r.overview),reading_points:safeList(r.reading_points),hand_specific:safeList(r.hand_specific),blessing_advice:safeList(r.blessing_advice),energy_forecast:safeList(r.energy_forecast),final_blessing:safeText(r.final_blessing),mantra:safeText(r.mantra),disclaimer:"คำทำนายเพื่อความบันเทิงและสิริมงคลจากการจำลอง ไม่ใช่การอ่านลายนิ้วมือจริง"};
+  if(!r.reading_points.length)r.reading_points=r.blessing_advice.length?r.blessing_advice.slice(0,3):["ขอให้มีสติและกำลังใจในการดำเนินชีวิต"];
+
   const isR=selectedHand==="right";
-  const tag=isR?"✋ มือขวา · กายภาพ & การลงมือทำ":"🤚 มือซ้าย · อารมณ์ & พลังใจ";
-  const hd =isR?"💪 ด้านกายภาพและพลังการกระทำ":"💙 ด้านอารมณ์และจิตใจ";
+  const tag=isR?"นิ้วโป้งขวา · ความคิดและการลงมือทำ":"นิ้วโป้งซ้าย · อารมณ์และพลังใจ";
+  const hd =isR?"ด้านความคิด การงาน และความสำเร็จ":"💙 ด้านอารมณ์และจิตใจ";
   const li =a=>(a||[]).map(x=>`<li>${escHtml(x)}</li>`).join("");
   const fc=(r.energy_forecast||[]).map((x,i)=>{
     const lbl=["📅 1–3 เดือน","🌿 3–6 เดือน","🌟 6–12 เดือน"];
@@ -732,7 +738,7 @@ function renderResult(r){
   </div>
   <div class="res-body">
     <div class="overview">${escHtml(r.overview||"")}</div>
-    <div class="rblock"><div class="rblock-head">📖 คำอ่านลายมือหลัก</div><ul class="rlist">${li(r.reading_points)}</ul></div>
+    <div class="rblock"><div class="rblock-head">คำทำนายลายนิ้วมือมงคล</div><ul class="rlist">${li(r.reading_points)}</ul></div>
     <div class="rblock"><div class="rblock-head">${hd}</div><ul class="rlist">${li(r.hand_specific)}</ul></div>
     <div class="rblock"><div class="rblock-head">🌸 คำแนะนำมงคลจากโคมจิ๋ว</div><ul class="rlist">${li(r.blessing_advice)}</ul></div>
     ${fc?`<div class="rblock"><div class="rblock-head">🔮 พยากรณ์พลังงาน</div><div class="forecast-grid">${fc}</div></div>`:""}
@@ -746,7 +752,7 @@ function renderResult(r){
 }
 
 function escHtml(t){
-  return String(t??"").replace(/[&<>"']/g,m=>
+  return String(t??"").replace(/ฝ่ามือ|ลายมือ|เส้นชีวิต|เส้นสมอง|เส้นหัวใจ|เส้นวาสนา/g,"คำทำนายมงคล").replace(/[&<>"']/g,m=>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
 }
 </script>
