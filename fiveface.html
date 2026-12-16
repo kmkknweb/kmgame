@@ -152,7 +152,7 @@ input[type=file]{display:none;}
 .footer{text-align:center;padding-top:28px;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.25em;color:var(--brown2);opacity:.5;}
 @media(max-width:420px){h1{font-size:18px;}.card{padding:16px 13px;}.res-body{padding:14px 14px 22px;}.upload-grid{grid-template-columns:1fr;}}
 </style>
-<style>.digital-shrine-mark{position:absolute;top:8px;right:8px;width:48px;height:48px;object-fit:contain;border-radius:50%;pointer-events:none;z-index:5}@media(min-width:768px){.digital-shrine-mark{width:56px;height:56px}}</style><style>.privacy-note{background:#fffaf0;border:1px solid #d8b76b;border-radius:16px;padding:16px;margin:14px 0;color:#513b25;font-size:14px;line-height:1.8}.privacy-note strong{display:block;color:#7a0019;font-size:16px;margin-bottom:5px}.header .digital-shrine-mark{position:static!important;display:block;margin:0 auto 14px;width:52px;height:52px}h1,.eyebrow,.res-title,.section-label{font-family:'Noto Sans Thai',sans-serif!important}.eyebrow{letter-spacing:.08em}.header{padding-top:12px}.upload-zone:focus-within{outline:2px solid #b8860b}.photo-tip{font-size:13px;line-height:1.7;margin:8px 0 14px}.photo-status{font-size:13px;line-height:1.7;margin:10px 0;color:#7a0019}.photo-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.photo-actions button{font:inherit;font-size:13px;border:1px solid #b8860b;border-radius:10px;padding:8px 14px;background:#fffaf0;color:#7a0019;cursor:pointer}</style><style>#liveStage{position:relative;overflow:hidden;border-radius:20px;background:#241018;max-width:380px;margin:12px auto;aspect-ratio:3/4}#liveStage[hidden],.camera-actions button[hidden]{display:none}#liveVideo{width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}.face-guide{position:absolute;inset:12% 19%;border:2px solid #ffdc83;border-radius:48%;box-shadow:0 0 0 100px #230d1840;pointer-events:none}.live-beam{position:absolute;left:15%;right:15%;height:3px;top:20%;background:#ffe8a0;box-shadow:0 0 20px 5px #ffc74a;animation:liveSweep 2s infinite alternate ease-in-out;pointer-events:none}#liveCount{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;color:#fff0b4;text-shadow:0 2px 12px #260c13;pointer-events:none}#liveStatus{text-align:center;margin:12px 0;font-size:14px}.camera-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.camera-actions button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #b8860b;background:#fffaf0;color:#7a0019}@keyframes liveSweep{to{top:80%}}@media(prefers-reduced-motion:reduce){.live-beam{animation:none}}</style></head>
+<style>.digital-shrine-mark{position:absolute;top:8px;right:8px;width:48px;height:48px;object-fit:contain;border-radius:50%;pointer-events:none;z-index:5}@media(min-width:768px){.digital-shrine-mark{width:56px;height:56px}}</style><style>.privacy-note{background:#fffaf0;border:1px solid #d8b76b;border-radius:16px;padding:16px;margin:14px 0;color:#513b25;font-size:14px;line-height:1.8}.privacy-note strong{display:block;color:#7a0019;font-size:16px;margin-bottom:5px}.header .digital-shrine-mark{position:static!important;display:block;margin:0 auto 14px;width:52px;height:52px}h1,.eyebrow,.res-title,.section-label{font-family:'Noto Sans Thai',sans-serif!important}.eyebrow{letter-spacing:.08em}.header{padding-top:12px}.upload-zone:focus-within{outline:2px solid #b8860b}.photo-tip{font-size:13px;line-height:1.7;margin:8px 0 14px}.photo-status{font-size:13px;line-height:1.7;margin:10px 0;color:#7a0019}.photo-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.photo-actions button{font:inherit;font-size:13px;border:1px solid #b8860b;border-radius:10px;padding:8px 14px;background:#fffaf0;color:#7a0019;cursor:pointer}</style><style>.header.compact-head{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 0 12px}.compact-head .digital-shrine-mark{width:44px;height:44px;margin:0;flex:none}.compact-head h1{font-size:clamp(17px,4.5vw,24px);margin:0;line-height:1.4}.compact-head p{font-size:11px}.card{padding:12px;margin-bottom:10px}.section-label{margin-bottom:6px}.photo-tip,#photoStatus{margin:6px 0;font-size:13px;text-align:center}.upload-grid{gap:8px}.upload-zone{padding:18px 8px}#readBtn[hidden]{display:none!important}.guide{display:none}</style></head>
 <body>
 
 <!-- DEITY OVERLAY -->
@@ -168,26 +168,29 @@ input[type=file]{display:none;}
 </div>
 
 <main class="wrap">
-  <header class="header" style="position:relative"><img class="digital-shrine-mark" src="https://kmkknweb.github.io/webportal/digital-logo.png" alt="สมาคมปึงเถ่ากงม่าขอนแก่น" width="48" height="48">
-    <div class="hero-row">
-      <div class="ln-small">🏮</div>
-      <img class="ajarn-hero" src="images/tee-open-eye.png" alt="อาจารย์ตี๋"/>
-      <div class="ln-small">🏮</div>
+  <header class="header compact-head"><img class="digital-shrine-mark" src="https://kmkknweb.github.io/webportal/digital-logo.png" alt="ศาลเจ้าปึงเถ่ากงม่า"><div><h1>อาจารย์ตี๋ อ่านโหงวเฮ้งมงคล</h1><p>เพื่อความบันเทิง · ไม่จัดเก็บภาพถ่าย</p></div></header>
+<div class="card">
+    <div class="section-label">ถ่ายภาพใบหน้า</div>
+
+    <!-- 2 ปุ่ม: ถ่ายเซลฟี่ / เลือกจากเครื่อง -->
+    <p class="photo-tip">ถ่ายหน้าตรงในที่สว่าง ระบบจะเริ่มอ่านอัตโนมัติ</p><div class="upload-grid">
+      <label class="upload-zone" for="faceCamera">
+        <span class="uico">🤳</span>
+        <div class="utxt">ถ่ายเซลฟี่</div>
+        <div class="usub">เปิดกล้องหน้า · อ่านอัตโนมัติ</div>
+        
+  
+      </label>
+      <label class="upload-zone" for="faceGallery">
+        <span class="uico">🖼️</span>
+        <div class="utxt">เลือกจากเครื่อง</div>
+        <div class="usub">คลังรูปภาพ</div>
+      </label>
     </div>
-    <div class="eyebrow">Ajarn Tee · Face Oracle · Powered by Claude AI</div>
-    <h1>อาจารย์ตี๋<br>อ่านโหงวเฮ้งมงคล</h1>
-    <div class="hr-gold"></div>
-    <div class="subtitle">ตี๋เทพนักพยากรณ์ ผู้อ่านใบหน้าทะลุชะตา<br>สแกนใบหน้าด้วย AI · รับคำทำนายโหงวเฮ้งมงคลสไตล์จีนร่วมสมัย</div>
-  </header>
+    <input id="faceCamera"  type="file" accept="image/*" capture="user"/>
+    <input id="faceGallery" type="file" accept="image/*"/>
 
-  <div class="notice">🌸 จัดทำเพื่อ<strong>ความบันเทิง กำลังใจ และสิริมงคล</strong>เท่านั้น ไม่ใช่การวินิจฉัยสุขภาพ ไม่รับประกันผลในอนาคต</div>
-<aside class="privacy-note"><strong>🔒 ปลอดภัยและเป็นส่วนตัว</strong><p>ระบบของศาลเจ้าไม่มีการจัดเก็บภาพถ่าย ข้อมูลส่วนบุคคล หรือประวัติการวิเคราะห์ กล้องหน้าจะเปิดเมื่อคุณกดเริ่มเล่น ระบบจับภาพหนึ่งครั้งเพื่อส่งไปประมวลผลด้วย AI แล้วปิดกล้องทันที ไม่ต้องสมัครสมาชิก</p></aside>
-
-  <div class="card">
-    <div class="section-label">สแกนใบหน้าด้วยกล้องหน้า</div>
-
-<p class="photo-tip">กดเริ่มเล่นเพื่อเปิดกล้องหน้า จัดใบหน้าให้อยู่ในกรอบและอยู่นิ่ง ๆ ระบบจะนับถอยหลังแล้วจับภาพอัตโนมัติ</p><div id="liveStage" hidden><video id="liveVideo" autoplay muted playsinline></video><div class="face-guide"></div><div class="live-beam"></div><div id="liveCount"></div></div><p id="liveStatus" role="status" aria-live="polite"></p><div class="camera-actions"><button type="button" id="cancelCamera" hidden>ยกเลิก / ปิดกล้อง</button><button type="button" id="manualCount" hidden>เริ่มนับถอยหลังเอง</button></div>
-    <div class="preview-wrap" id="previewWrap">
+    <p id="photoStatus" role="status" aria-live="polite"></p><div class="preview-wrap" id="previewWrap">
       <img id="previewImg" alt="ใบหน้า"/>
       <canvas id="edgeCanvas"></canvas>
       <canvas id="lineCanvas"></canvas>
@@ -207,19 +210,19 @@ input[type=file]{display:none;}
     </div>
   </div>
 
-  <button class="btn-main" id="readBtn" type="button">✨ เริ่มเล่น · เปิดกล้องหน้า</button>
+  <button class="btn-main" id="readBtn" hidden onclick="analyzeFace()">✨ ให้อาจารย์ตี๋อ่านโหงวเฮ้งด้วย AI</button>
 
   <div class="guide"><b>💡 แนวทางถ่ายภาพ:</b> ถ่ายใบหน้าตรง แสงสว่างเพียงพอ เห็นหน้าผาก ตา จมูก ปาก และคางชัดเจน</div>
 
   <div class="result-wrap" id="resultWrap"><div id="resultInner"></div></div>
 
-  <div class="footer">🏮 ศาลเจ้าปึงเถ่ากงม่า · ขอนแก่น · อาจารย์ตี๋ AI 🏮</div>
+  <aside class="privacy-note"><strong>🔒 ปลอดภัยและเป็นส่วนตัว</strong><p>ระบบของศาลเจ้าไม่มีการจัดเก็บภาพถ่าย ข้อมูลส่วนบุคคล หรือประวัติการวิเคราะห์ ภาพจะถูกส่งไปประมวลผลด้วย AI ในครั้งนั้นเท่านั้น ไม่ต้องสมัครสมาชิก</p></aside><div class="notice">เพื่อความบันเทิงและสิริมงคลเท่านั้น ไม่ใช่การวินิจฉัยสุขภาพ</div><div class="footer">🏮 ศาลเจ้าปึงเถ่ากงม่า · ขอนแก่น · อาจารย์ตี๋ AI 🏮</div>
 </main>
 
 <script>
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbze6Nw2u_pNUY59qOjkPN7koQn-PaVksf3tOf8srDv_qaE6X-FVPcKsuCxdRGh-fQ1g/exec";
 
-const SCAN_DUR  = 0;
+const SCAN_DUR  = 7000;
 const SCAN_MSGS = ["กำลังสแกนใบหน้า...","วิเคราะห์โครงหน้า...","อ่านดวงตาและหน้าผาก...","ถอดรหัสโหงวเฮ้ง...","อาจารย์ตี๋กำลังอ่าน..."];
 const DEITY_MSGS= ["อาจารย์ตี๋กำลังพินิจพิจารณาใบหน้า...","วิเคราะห์หน้าผากแห่งปัญญา...","อ่านดวงตากระจกแห่งจิตใจ...","พิจารณาจมูกดาวแห่งทรัพย์...","ถอดรหัสปากวาจาสิทธิ์...","อ่านคางรากฐานชีวิต...","เรียบเรียงคำทำนายโหงวเฮ้ง...","อีกสักครู่ คำทำนายจะมาถึง..."];
 
@@ -256,15 +259,18 @@ function resizeImage(file,max,q){
   });
 }
 
-const video=$("liveVideo"),stage=$("liveStage"),status=$("liveStatus"),count=$("liveCount"),cancel=$("cancelCamera"),manual=$("manualCount");let stream=null,session=0,busy=false,timer=null,previous=null,stable=0,deadline=0,detector=null;try{if("FaceDetector" in window)detector=new FaceDetector({fastMode:true,maxDetectedFaces:1});}catch(e){}
-function closeCamera(){session++;clearTimeout(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;stage.hidden=true;cancel.hidden=manual.hidden=true;deadline=0;previous=null;stable=0;}
-cancel.onclick=()=>{closeCamera();busy=false;readBtn.disabled=false;status.textContent="ปิดกล้องแล้ว";};
-window.addEventListener("pagehide",closeCamera);document.addEventListener("visibilitychange",()=>{if(document.hidden&&stream){closeCamera();busy=false;readBtn.disabled=false;status.textContent="ปิดกล้องแล้ว กรุณาเริ่มใหม่";}});
-manual.onclick=()=>{if(stream&&!deadline){deadline=performance.now()+5000;manual.hidden=true;}};
-async function openCamera(){if(busy)return;busy=true;readBtn.disabled=true;resultWrap.style.display="none";previewWrap.style.display="none";imageDataUrl="";status.textContent="กำลังเปิดกล้องหน้า…";const token=++session;cancel.hidden=false;try{if(!navigator.mediaDevices?.getUserMedia)throw Error("เบราว์เซอร์ไม่รองรับกล้อง");const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"user"},width:{ideal:720},height:{ideal:960}}});if(token!==session){st.getTracks().forEach(t=>t.stop());return;}stream=st;video.srcObject=st;stage.hidden=false;await video.play();if(token!==session)return;manual.hidden=false;status.textContent="จัดใบหน้าในกรอบแล้วอยู่นิ่ง ๆ";tick(token);}catch(e){if(token!==session)return;closeCamera();busy=false;readBtn.disabled=false;status.textContent="เปิดกล้องไม่ได้ กรุณาอนุญาตกล้องหรือเปิดผ่าน Chrome / Safari แล้วลองใหม่";}}
-const sample=document.createElement("canvas");sample.width=48;sample.height=48;const sx=sample.getContext("2d",{willReadFrequently:true});
-async function tick(token){if(token!==session||!stream)return;try{if(video.readyState>=2){sx.drawImage(video,0,0,48,48);const p=sx.getImageData(0,0,48,48).data;let diff=0,light=0;const gray=new Uint8Array(2304);for(let i=0;i<2304;i++){gray[i]=(p[i*4]+p[i*4+1]+p[i*4+2])/3;light+=gray[i];if(previous)diff+=Math.abs(gray[i]-previous[i]);}let still=!!previous&&diff/2304<7&&light/2304>35;previous=gray;if(detector){try{const faces=await detector.detect(video);if(token!==session)return;still=still&&faces.length===1;}catch(e){detector=null;}}if(!still&&!deadline)stable=0;else if(still&&!deadline)stable++;if(stable>=5&&!deadline){deadline=performance.now()+5000;manual.hidden=true;}if(deadline){const n=Math.ceil((deadline-performance.now())/1000);count.textContent=Math.max(1,n);stage.classList.add("counting");status.textContent="อยู่นิ่ง ๆ กำลังนับถอยหลัง";if(n<=0){const cv=document.createElement("canvas");const scale=Math.min(1,800/Math.max(video.videoWidth,video.videoHeight));cv.width=Math.round(video.videoWidth*scale);cv.height=Math.round(video.videoHeight*scale);cv.getContext("2d").drawImage(video,0,0,cv.width,cv.height);imageDataUrl=cv.toDataURL("image/jpeg",.8);closeCamera();status.textContent="ปิดกล้องแล้ว · AI กำลังเรียบเรียงคำอวยพร";try{await analyzeFace();}finally{imageDataUrl="";busy=false;readBtn.disabled=false;status.textContent="พร้อมเล่นอีกครั้ง";}return;}}else{count.textContent="";stage.classList.remove("counting");}}timer=setTimeout(()=>tick(token),250);}catch(e){closeCamera();busy=false;readBtn.disabled=false;status.textContent="สแกนไม่สำเร็จ กรุณาเริ่มใหม่";}}
-readBtn.onclick=openCamera;
+// ── Handle file (shared by both inputs) ──────
+let busyPhoto=false;
+async function handleFile(file){
+ if(!file||busyPhoto)return;
+ const status=$("photoStatus"),camera=$("faceCamera"),gallery=$("faceGallery");
+ busyPhoto=true;camera.disabled=gallery.disabled=true;
+ try{if(file.type&&!file.type.startsWith("image/"))throw Error("กรุณาเลือกรูปภาพ");status.textContent="กำลังเตรียมภาพ…";imageDataUrl=await resizeImage(file,800,.7);previewImg.src=imageDataUrl;await previewImg.decode();previewWrap.style.display="block";resultWrap.style.display="none";edgeCanvas.style.opacity="0";lineCanvas.style.opacity="0";const lctx=lineCanvas.getContext("2d");if(lctx)lctx.clearRect(0,0,lineCanvas.width,lineCanvas.height);status.textContent="กำลังอ่านโหงวเฮ้ง กรุณารอสักครู่";await analyzeFace();status.textContent="สามารถถ่ายภาพใหม่ได้";}
+ catch(e){status.textContent="เปิดรูปไม่ได้ กรุณาลองใหม่";}
+ finally{busyPhoto=false;camera.disabled=gallery.disabled=false;camera.value=gallery.value="";imageDataUrl="";}
+}
+$("faceCamera").addEventListener("change",function(){handleFile(this.files[0]);});
+$("faceGallery").addEventListener("change",function(){handleFile(this.files[0]);});
 // ── Sobel edge detection ──────────────────────
 function computeEdges(imgEl){
   const sw=imgEl.naturalWidth||imgEl.width,sh=imgEl.naturalHeight||imgEl.height;
@@ -423,7 +429,7 @@ async function analyzeFace(){
   readBtn.disabled=true;
   resultWrap.style.display="none";
 
-  scanT0=performance.now();showDeity();
+  startScan(()=>{ showDeity(); });
 
   try{
     const resp=await fetch(APPS_SCRIPT_URL,{
@@ -454,7 +460,7 @@ async function analyzeFace(){
     await new Promise(r=>setTimeout(r,Math.max(0,SCAN_DUR-el+500)));
 
     stopScan();hideDeity();
-    
+    setTimeout(()=>{drawEdgeOverlay();animateLines();},300);
 
     resultInner.innerHTML=renderResult(data.result);
     resultWrap.style.display="block";
