@@ -278,7 +278,7 @@ input[type=file]{display:none;}
   .res-body{padding:14px 14px 22px;}
 }
 </style>
-<style>.digital-shrine-mark{position:absolute;top:8px;right:8px;width:48px;height:48px;object-fit:contain;border-radius:50%;pointer-events:none;z-index:5}@media(min-width:768px){.digital-shrine-mark{width:56px;height:56px}}</style></head>
+<style>.digital-shrine-mark{position:absolute;top:8px;right:8px;width:48px;height:48px;object-fit:contain;border-radius:50%;pointer-events:none;z-index:5}@media(min-width:768px){.digital-shrine-mark{width:56px;height:56px}}</style><style>.privacy-note{background:#fffaf0;border:1px solid #d8b76b;border-radius:16px;padding:16px;margin:14px 0;color:#513b25;font-size:14px;line-height:1.8}.privacy-note strong{display:block;color:#7a0019;font-size:16px;margin-bottom:5px}.header .digital-shrine-mark{position:static!important;display:block;margin:0 auto 14px;width:52px;height:52px}h1,.eyebrow,.res-title,.section-label{font-family:'Noto Sans Thai',sans-serif!important}.eyebrow{letter-spacing:.08em}.header{padding-top:12px}.upload-zone:focus-within{outline:2px solid #b8860b}.photo-tip{font-size:13px;line-height:1.7;margin:8px 0 14px}.photo-status{font-size:13px;line-height:1.7;margin:10px 0;color:#7a0019}.photo-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.photo-actions button{font:inherit;font-size:13px;border:1px solid #b8860b;border-radius:10px;padding:8px 14px;background:#fffaf0;color:#7a0019;cursor:pointer}</style></head>
 <body>
 
 <!-- ── DEITY OVERLAY (แสดงหลังสแกน ขณะรอ Claude) ── -->
@@ -317,6 +317,7 @@ input[type=file]{display:none;}
     🌸 จัดทำเพื่อ<strong>ความบันเทิง กำลังใจ และสิริมงคล</strong>เท่านั้น
     ไม่ใช่การวินิจฉัยสุขภาพ ไม่รับประกันผลในอนาคต
   </div>
+<aside class="privacy-note"><strong>🔒 ปลอดภัยและเป็นส่วนตัว</strong><p>ระบบของศาลเจ้าไม่มีการจัดเก็บภาพถ่าย ข้อมูลส่วนบุคคล หรือประวัติการวิเคราะห์ ภาพจะถูกส่งไปประมวลผลด้วย AI ในครั้งนั้นเท่านั้น ไม่ต้องสมัครสมาชิก</p></aside>
 
   <!-- STEP 1 -->
   <div class="card">
@@ -337,13 +338,13 @@ input[type=file]{display:none;}
 
   <!-- STEP 2 -->
   <div class="card">
-    <div class="section-label">ถ่ายหรืออัปโหลดฝ่ามือ</div>
+    <div class="section-label">ถ่ายหรืออัปโหลดฝ่ามือ</div><p class="photo-tip">แบมือให้เห็นครบทั้งห้านิ้ว วางฝ่ามือกลางภาพ ใช้แสงสว่าง ไม่ต้องถ่ายใบหน้า</p>
     <label class="upload-zone" for="palmInput">
       <span class="uico">📷</span>
       <div class="utxt">กดเพื่อเลือกรูป หรือถ่ายภาพ</div>
       <div class="usub">JPG · PNG · ควรเห็นฝ่ามือทั้งหมด</div>
     </label>
-    <input id="palmInput" type="file" accept="image/*" capture="environment"/>
+    <input id="palmInput" type="file" accept="image/*" capture="environment"/><div class="photo-actions"><button type="button" id="galleryBtn">เลือกรูปจากเครื่อง</button><button type="button" id="clearPhoto">ลบรูป / เริ่มใหม่</button></div><input id="palmGallery" type="file" accept="image/*" hidden><p class="photo-status" id="photoStatus" role="status" aria-live="polite"></p>
 
     <div class="preview-wrap" id="previewWrap">
       <img id="previewImg" alt="ฝ่ามือ"/>
@@ -434,6 +435,7 @@ const deityFillEl = document.getElementById("deityFill");
 
 // ── Hand select ──────────────────────────────
 function selectHand(h){
+  if(palmInput.disabled)return;
   selectedHand=h;
   document.getElementById("leftCard").classList.toggle("active",  h==="left");
   document.getElementById("rightCard").classList.toggle("active", h==="right");
@@ -681,19 +683,11 @@ function hideDeity(){
 }
 
 // ── File input (ไม่สแกนทันที) ─────────────────
-palmInput.addEventListener("change",async function(){
-  const file=this.files[0];
-  if(!file)return;
-  if(!file.type.startsWith("image/")){alert("กรุณาเลือกรูปภาพเท่านั้น");return;}
-  stopScan();
-  edgeCanvas.style.opacity="0";
-  lineCanvas.style.opacity="0";
-  imageDataUrl=await resizeImage(file,1200,0.82);
-  previewImg.src=imageDataUrl;
-  previewWrap.style.display="block";
-  resultWrap.style.display="none";
-  // ไม่ startScan ที่นี่ — รอกดปุ่มก่อน
-});
+const gallery=document.getElementById("palmGallery"),photoStatus=document.getElementById("photoStatus"),galleryBtn=document.getElementById("galleryBtn"),clearPhoto=document.getElementById("clearPhoto");let loadingPhoto=false;
+function clearPalm(){imageDataUrl="";previewImg.removeAttribute("src");previewWrap.style.display="none";resultWrap.style.display="none";resultInner.replaceChildren();palmInput.value="";gallery.value="";edgeCanvas.width=0;lineCanvas.width=0;photoStatus.textContent="";readBtn.disabled=true;}
+readBtn.disabled=true;
+async function loadPalm(file){if(!file||loadingPhoto||palmInput.disabled)return;loadingPhoto=true;clearPalm();galleryBtn.disabled=true;clearPhoto.disabled=true;palmInput.disabled=true;gallery.disabled=true;try{if(file.type&&!file.type.startsWith("image/"))throw Error("กรุณาเลือกรูปภาพ");imageDataUrl=await resizeImage(file,1200,.82);previewImg.src=imageDataUrl;previewWrap.style.display="block";const im=new Image();im.src=imageDataUrl;await im.decode();const cv=document.createElement("canvas");cv.width=cv.height=64;const ctx=cv.getContext("2d");ctx.drawImage(im,0,0,64,64);const px=ctx.getImageData(0,0,64,64).data;let sum=0;for(let i=0;i<px.length;i+=4)sum+=.299*px[i]+.587*px[i+1]+.114*px[i+2];photoStatus.textContent=sum/4096<65?"ภาพค่อนข้างมืด แนะนำให้ถ่ายใหม่ในที่สว่าง":"พร้อมอ่านลายมือ กรุณาตรวจสอบว่าเห็นฝ่ามือครบและไม่เบลอ";readBtn.disabled=false;}catch(e){clearPalm();photoStatus.textContent="เปิดรูปไม่ได้ กรุณาเลือกรูปใหม่";}finally{loadingPhoto=false;galleryBtn.disabled=false;clearPhoto.disabled=false;palmInput.disabled=false;gallery.disabled=false;}}
+palmInput.addEventListener("change",function(){loadPalm(this.files[0]);});gallery.addEventListener("change",function(){loadPalm(this.files[0]);});galleryBtn.onclick=()=>gallery.click();clearPhoto.onclick=clearPalm;
 
 // ── Analyze (scan 7 วิ → deity overlay → Claude) ──
 async function analyzePalm(){
@@ -702,6 +696,7 @@ async function analyzePalm(){
     alert("กรุณาใส่ URL Apps Script ในตัวแปร APPS_SCRIPT_URL ก่อนครับ");return;
   }
   readBtn.disabled=true;
+  palmInput.disabled=gallery.disabled=galleryBtn.disabled=clearPhoto.disabled=true;
   resultWrap.style.display="none";
 
   // 1. สแกนมือ 7 วิ ก่อน
@@ -763,13 +758,13 @@ async function analyzePalm(){
       <div style="padding:26px;text-align:center;">
         <div style="font-size:34px;margin-bottom:12px;">⚠️</div>
         <div style="font-size:14px;line-height:1.8;color:var(--red);">
-          ${escHtml(err.message)}<br>
-          <small style="opacity:.6;font-size:12px;">ตรวจสอบ URL Apps Script และ API Key</small>
+          ขณะนี้ยังอ่านลายมือไม่สำเร็จ กรุณาลองใหม่อีกครั้ง
         </div>
       </div>`;
     resultWrap.style.display="block";
   }finally{
     readBtn.disabled=false;
+    palmInput.disabled=gallery.disabled=galleryBtn.disabled=clearPhoto.disabled=false;
   }
 }
 
