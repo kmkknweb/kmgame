@@ -5,6 +5,10 @@
 const stems='甲乙丙丁戊己庚辛壬癸',branches='子丑寅卯辰巳午未申酉戌亥';
 const elements=['ไม้','ไฟ','ดิน','ทอง','น้ำ'],branchElements=[4,2,0,0,2,1,1,2,3,3,2,4];
 function pillar(gz){const s=stems.indexOf(gz[0]),b=branches.indexOf(gz[1]);if(s<0||b<0)throw Error('Invalid pillar');return {gz,stem:gz[0],branch:gz[1],stemElement:elements[Math.floor(s/2)],branchElement:elements[branchElements[b]],polarity:s%2?'หยิน':'หยาง'};}
+const hidden=['癸','己癸辛','甲丙戊','乙','戊乙癸','丙戊庚','丁己','己丁乙','庚壬戊','辛','戊辛丁','壬甲'];
+function god(dm,x){const a=stems.indexOf(dm),b=stems.indexOf(x),d=(Math.floor(b/2)-Math.floor(a/2)+5)%5;return [['比肩','劫財'],['食神','傷官'],['偏財','正財'],['七殺','正官'],['偏印','正印']][d][a%2===b%2?0:1];}
+function enrich(p){const dm=p.day.stem;return Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{...v,tenGod:k==='day'?'日主':god(dm,v.stem),hiddenStems:[...hidden[branches.indexOf(v.branch)]].map(x=>({stem:x,element:elements[Math.floor(stems.indexOf(x)/2)],tenGod:god(dm,x)}))}]));}
+function forecast(y){if(!Number.isInteger(y)||y<1901||y>2099)throw Error('Invalid forecast year');const months=Array.from({length:12},(_,i)=>{const e=root.Solar.fromYmdHms(y,i+1,15,12,0,0).getLunar().getEightChar();return {month:i+1,year:e.getYear(),pillar:e.getMonth()}});return {year:y,annual:root.Solar.fromYmdHms(y,7,15,12,0,0).getLunar().getEightChar().getYear(),months,method:'Mid-month solar-term pillar samples; January and early February can belong to previous astrological year; not exact transition dates'};}
 function calculate(input){
 if(!root.Solar)throw Error('Calendar library unavailable');
 const {year,month,day,hour=null,minute=0,utcOffset=7}=input;
@@ -16,7 +20,7 @@ const solar=root.Solar.fromYmdHms(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCD
 const p={year:pillar(solar.getYear()),month:pillar(solar.getMonth()),day:pillar(local.getDay())};if(hour!==null)p.hour=pillar(local.getTime());return p;}
 const candidates=hour===null?[at(0,0),at(12,0),at(23,59)]:[at(hour,minute)];
 const unique=[...new Map(candidates.map(p=>[JSON.stringify(p),p])).values()];
-return {method:'BaZi civil time, solar terms UTC+8, day rollover midnight (sect 2)',birthTimeKnown:hour!==null,variants:unique.map(p=>{const counts=Object.fromEntries(elements.map(e=>[e,0]));Object.values(p).forEach(v=>{counts[v.stemElement]++;counts[v.branchElement]++});return {pillars:p,dayMaster:p.day.stem,dayMasterElement:p.day.stemElement,visibleElementCounts:counts}}),limitations:['Visible elements only; not a measure of strength or favorable elements','No apparent solar time correction','Unknown hour omitted; solar-term boundary variants retained','Luck cycles and annual/monthly analysis not yet implemented']};
+return {method:'BaZi civil time, solar terms UTC+8, day rollover midnight (sect 2)',birthTimeKnown:hour!==null,forecast:forecast(input.forecastYear||new Date().getFullYear()),variants:unique.map(p=>{const counts=Object.fromEntries(elements.map(e=>[e,0]));Object.values(p).forEach(v=>{counts[v.stemElement]++;counts[v.branchElement]++});return {pillars:enrich(p),dayMaster:p.day.stem,dayMasterElement:p.day.stemElement,visibleElementCounts:counts}}),limitations:['Visible elements only; not a measure of strength or favorable elements','No apparent solar time correction','Unknown hour omitted; solar-term boundary variants retained','Luck cycles and strength/favorable element assessment not yet implemented; monthly pillars sampled on the 15th']};
 }
 root.BaziCore={calculate};
 })(typeof globalThis!=='undefined'?globalThis:window);
